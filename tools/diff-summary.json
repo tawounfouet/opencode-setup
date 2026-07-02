@@ -1,0 +1,22 @@
+{
+  "tool": {
+    "diff-summary": {
+      "description": "Produce a human-readable summary of the current git diff: changed files, lines added/removed per file, and commit count since last tag. Use before commits or PRs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "staged": {
+            "type": "boolean",
+            "description": "Show only staged (cached) changes. Default: false (all changes)"
+          },
+          "sinceTag": {
+            "type": "boolean",
+            "description": "Include commit count and log since last git tag. Default: false"
+          }
+        }
+      },
+      "command": ["bash", "-c", "flag=\"\" && [ \"$1\" = \"true\" ] && flag=\"--cached\" && echo \"=== Diff Summary ===\" && git diff $flag --stat && echo \"\" && echo \"=== Lines Changed ===\" && git diff $flag --shortstat && [ \"$2\" = \"true\" ] && ( echo \"\" && echo \"=== Commits Since Last Tag ===\" && last=$(git describe --tags --abbrev=0 2>/dev/null) && [ -n \"$last\" ] && git log \"$last\"..HEAD --oneline || echo \"No tags found\" ) || true"],
+      "environment": {}
+    }
+  }
+}

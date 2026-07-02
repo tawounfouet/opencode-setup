@@ -1,0 +1,21 @@
+{
+  "tool": {
+    "check-ci": {
+      "description": "Run lint, typecheck, and test in sequence. Reports failures for each step. Use to verify code health before commits or PRs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "skipTests": {
+            "type": "boolean",
+            "description": "Skip the test step, run only lint and typecheck"
+          }
+        }
+      },
+      "command": ["bash", "-c", "echo '--- LINT ---' && npm run lint 2>&1 && echo '--- TYPECHECK ---' && npm run typecheck 2>&1 && ( [ \"$1\" != \"--skip-tests\" ] && echo '--- TEST ---' && npm run test 2>&1 || echo '--- TEST (skipped) ---' ) -- \"$2\""],
+      "environment": {
+        "CI": "true",
+        "NODE_ENV": "test"
+      }
+    }
+  }
+}

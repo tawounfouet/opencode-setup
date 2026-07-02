@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/big-pickle",
+  "provider": {
+    "ollama": {
+      "models": {
+        "kimi-k2.5:cloud": {
+          "limit": {
+            "context": 262144,
+            "output": 262144
+          },
+          "name": "kimi-k2.5:cloud"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "exocortex": {
+      "type": "local",
+      "command": [
+        "/Users/awf/exocortex/mcp-server/start.sh"
+      ],
+      "environment": {
+        "DB_HOST": "localhost",
+        "DB_NAME": "exocortex",
+        "VOYAGE_API_KEY": "pa-x73mwsc1ZmL9ze8JfjJNBxarUfOXVrIQ7WVAdzy5kBe"
+      },
+      "enabled": true,
+      "timeout": 10000
+    }
+  }
+}

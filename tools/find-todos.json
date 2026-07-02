@@ -1,0 +1,23 @@
+{
+  "tool": {
+    "find-todos": {
+      "description": "Scan the codebase for TODO, FIXME, HACK, and XXX markers. Returns them grouped by file with line numbers. Use to track technical debt.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["all", "todo", "fixme", "hack", "xxx"],
+            "description": "Filter by marker type. Default: all"
+          },
+          "path": {
+            "type": "string",
+            "description": "Limit search to a specific directory or file"
+          }
+        }
+      },
+      "command": ["bash", "-c", "pattern='TODO|FIXME|HACK|XXX' && case \"$1\" in todo) pattern='TODO' ;; fixme) pattern='FIXME' ;; hack) pattern='HACK' ;; xxx) pattern='XXX' ;; esac && search_path=\"${2:-.}\" && rg -n \"$pattern\" \"$search_path\" --glob '!node_modules/**' --glob '!dist/**' --glob '!build/**' || echo 'No markers found'"],
+      "environment": {}
+    }
+  }
+}
